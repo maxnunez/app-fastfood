@@ -263,6 +263,9 @@ class PedidoResource extends Resource
                     ->icon('heroicon-o-check-circle')
                     ->color('success')
                     ->requiresConfirmation()
+                    ->modalHeading('Liberar Mesa')
+                    ->modalDescription('¿Está seguro de liberar esta mesa? La mesa quedará disponible para nuevos clientes.')
+                    ->modalSubmitActionLabel('Sí, liberar')
                     ->action(fn (Pedido $record) => static::liberarMesa($record))
                     ->visible(fn (Pedido $record) => $record->id_mesa && $record->estado !== 'cancelado'),
                 Action::make('cancelar')
@@ -271,6 +274,9 @@ class PedidoResource extends Resource
                     ->action(fn (Pedido $record) => static::cancelarPedido($record))
                     ->color('danger')
                     ->requiresConfirmation()
+                    ->modalHeading('Cancelar Pedido')
+                    ->modalDescription('¿Está seguro de cancelar este pedido? Esta acción no se puede deshacer.')
+                    ->modalSubmitActionLabel('Sí, cancelar')
                     ->visible(fn (Pedido $record) => in_array($record->estado, ['pendiente', 'pagado', 'en_preparacion'])),
                 \Filament\Tables\Actions\EditAction::make(),
                 \Filament\Tables\Actions\DeleteAction::make(),

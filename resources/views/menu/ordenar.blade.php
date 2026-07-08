@@ -9,11 +9,6 @@
         <link rel="icon" href="{{ asset('storage/' . $negocio->favicon) }}">
     @endif
     <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        input[type=number]::-webkit-inner-spin-button,
-        input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
-        input[type=number] { -moz-appearance: textfield; }
-    </style>
     <script>
         tailwind.config = {
             theme: {
@@ -26,38 +21,51 @@
             }
         }
     </script>
+    <style>
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+        input[type=number] { -moz-appearance: textfield; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .overflow-y-auto::-webkit-scrollbar { width: 4px; }
+        .overflow-y-auto::-webkit-scrollbar-track { background: #1a1a1a; border-radius: 2px; }
+        .overflow-y-auto::-webkit-scrollbar-thumb { background: #4a4a4a; border-radius: 2px; }
+        .overflow-y-auto::-webkit-scrollbar-thumb:hover { background: #5a5a5a; }
+    </style>
 </head>
 
-<body class="bg-stone-100 text-stone-800 min-h-screen">
-    <div class="max-w-3xl mx-auto px-4 py-8">
+<body class="bg-[#1a1a1a] text-white min-h-screen">
+    <div class="max-w-6xl mx-auto px-4 py-8">
+
+        {{-- Header --}}
         <div class="text-center mb-8">
             @if ($negocio?->logo)
                 <img src="{{ asset('storage/' . $negocio->logo) }}" alt="Logo" class="h-16 mx-auto mb-3">
             @endif
-            <h1 class="text-3xl font-bold text-stone-900">{{ $negocio?->nombre ?? 'Restaurante' }}</h1>
-            <p class="text-stone-500 mt-1">Haz tu pedido y paga en caja</p>
-            <a href="{{ url('/') }}" class="text-sm text-primary-600 hover:underline">&larr; Volver al menú</a>
+            <h1 class="text-3xl font-bold text-white">{{ $negocio?->nombre ?? 'Restaurante' }}</h1>
+            <p class="text-gray-400 mt-1">Haz tu pedido y paga en caja</p>
+            <a href="{{ url('/') }}" class="text-sm text-gray-400 hover:text-white transition-colors">&larr; Volver al menú</a>
         </div>
 
         @if($menu->isEmpty())
         <div class="text-center py-16">
             <div class="text-6xl mb-4">😕</div>
-            <h2 class="text-xl font-semibold text-stone-700">Menú no disponible hoy</h2>
-            <p class="text-stone-500 mt-2 mb-6">Hoy no hay productos disponibles. Vuelva más tarde.</p>
+            <h2 class="text-xl font-semibold text-gray-300">Menú no disponible hoy</h2>
+            <p class="text-gray-500 mt-2 mb-6">Hoy no hay productos disponibles. Vuelva más tarde.</p>
             <a href="{{ url('/') }}" class="inline-block px-6 py-3 rounded-xl bg-primary-600 text-white font-bold hover:bg-primary-700 transition-colors">
                 Volver al inicio
             </a>
         </div>
         @else
         @if (session('success'))
-        <div class="bg-green-100 border border-green-300 text-green-800 rounded-xl p-6 mb-6 text-center">
+        <div class="bg-green-900/50 border border-green-600 text-green-300 rounded-xl p-6 mb-6 text-center">
             <div class="text-4xl mb-2">✅</div>
             <p class="text-lg font-semibold">{{ session('success') }}</p>
         </div>
         @endif
 
         @if ($errors->any())
-        <div class="bg-red-100 border border-red-300 text-red-800 rounded-xl p-4 mb-6">
+        <div class="bg-red-900/50 border border-red-600 text-red-300 rounded-xl p-4 mb-6">
             <ul class="list-disc list-inside text-sm">
                 @foreach ($errors->all() as $error)
                     <li>{{ $error }}</li>
@@ -71,54 +79,62 @@
 
             @forelse($menu as $categoria => $items)
             <div class="mb-8">
-                <h2 class="text-xl font-bold pb-2 mb-3" style="color: {{ $negocio?->color_primario ?? '#059669' }}; border-bottom: 2px solid {{ $negocio?->color_primario ?? '#059669' }}">
+                <h2 class="text-xl font-bold pb-2 mb-3 text-white border-b-2 uppercase" style="border-color: {{ $negocio?->color_secundario ?? '#d97706' }}">
                     {{ $categoria }}
                 </h2>
-                <div class="space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     @foreach ($items as $item)
-                    <div class="bg-white rounded-lg shadow-sm p-4 flex flex-col gap-3">
-                        <div class="flex items-center gap-4">
-                            @if ($item->producto->imagen)
+                    <div class="bg-[#2a2a2a] rounded-xl overflow-hidden hover:shadow-lg transition-all duration-200">
+                        @if ($item->producto->imagen)
                             <img src="{{ asset('storage/' . $item->producto->imagen) }}"
                                 alt="{{ $item->producto->nombre }}"
-                                class="w-16 h-16 object-cover rounded-lg flex-shrink-0">
-                            @endif
-                            <div class="flex-1 min-w-0">
-                                <h3 class="font-semibold text-stone-800">{{ $item->producto->nombre }}</h3>
-                                @if ($item->producto->descripcion)
-                                <p class="text-sm text-stone-500 truncate">{{ $item->producto->descripcion }}</p>
-                                @endif
-                                <span class="text-lg font-bold text-primary-600">
-                                    Bs. {{ number_format($item->producto->precio, 2) }}
-                                </span>
+                                class="w-full h-32 object-cover">
+                        @else
+                            <div class="w-full h-32 bg-[#3a3a3a] flex items-center justify-center">
+                                <span class="text-4xl">🍽️</span>
                             </div>
-                            <div class="flex items-center gap-1 flex-shrink-0">
+                        @endif
+                        <div class="p-4">
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="flex-1 min-w-0">
+                                    <h3 class="font-semibold text-white leading-tight">{{ $item->producto->nombre }}</h3>
+                                    @if ($item->producto->descripcion)
+                                        <p class="text-gray-400 text-xs mt-1 line-clamp-2">{{ $item->producto->descripcion }}</p>
+                                    @endif
+                                    <span class="text-lg font-bold mt-2 block" style="color: {{ $negocio?->color_secundario ?? '#d97706' }}">
+                                        Bs. {{ number_format($item->producto->precio, 2) }}
+                                    </span>
+                                </div>
+                            </div>
+
+                            {{-- Quantity Controls --}}
+                            <div class="mt-3 flex items-center justify-center gap-3 bg-[#1a1a1a] rounded-lg py-2">
                                 <button type="button"
                                     onclick="dec({{ $item->id_menu_diario }})"
-                                    class="w-9 h-9 rounded-lg bg-stone-200 hover:bg-stone-300 active:bg-stone-400 font-bold text-xl text-stone-600 flex items-center justify-center transition-colors shadow-sm">−</button>
+                                    class="w-10 h-10 rounded-full bg-gray-700 hover:bg-gray-600 active:bg-gray-500 font-bold text-xl text-white flex items-center justify-center transition-colors">−</button>
                                 <input type="number"
                                     name="items[{{ $item->id_menu_diario }}]"
                                     id="qty_{{ $item->id_menu_diario }}"
                                     value="0"
                                     min="0"
                                     max="{{ $item->disponible }}"
-                                    class="w-14 text-center border-2 border-stone-300 rounded-lg py-1.5 text-base font-bold text-stone-800"
+                                    class="w-14 text-center bg-transparent border-none text-white text-xl font-bold focus:outline-none"
                                     readonly>
                                 <button type="button"
                                     onclick="inc({{ $item->id_menu_diario }}, {{ $item->disponible }})"
-                                    class="w-12 h-12 rounded-xl font-bold text-2xl text-white flex items-center justify-center transition-all duration-150 shadow-md active:scale-95"
+                                    class="w-10 h-10 rounded-full font-bold text-xl text-white flex items-center justify-center transition-all duration-150 shadow-md active:scale-95"
                                     style="background-color: {{ $negocio?->color_primario ?? '#059669' }}"
                                     id="incbtn_{{ $item->id_menu_diario }}">+</button>
                             </div>
-                        </div>
 
-                        @php $subopciones = $item->producto->subopciones; @endphp
-                        @if($subopciones->isNotEmpty())
-                        <div class="ml-2 pl-4 border-l-2 border-primary-200" id="subop_{{ $item->id_menu_diario }}" style="display:none">
-                            <p class="text-xs font-medium text-stone-500 mb-1">Seleccione guarnición:</p>
-                            <div id="subop_{{ $item->id_menu_diario }}_units"></div>
+                            @php $subopciones = $item->producto->subopciones; @endphp
+                            @if($subopciones->isNotEmpty())
+                            <div class="mt-3" id="subop_{{ $item->id_menu_diario }}" style="display:none">
+                                <p class="text-xs font-medium text-gray-400 mb-2">Seleccione guarnición:</p>
+                                <div id="subop_{{ $item->id_menu_diario }}_units" class="max-h-32 overflow-y-auto space-y-2 pr-1"></div>
+                            </div>
+                            @endif
                         </div>
-                        @endif
                     </div>
                     @endforeach
                 </div>
@@ -126,42 +142,42 @@
             @empty
             <div class="text-center py-16">
                 <div class="text-6xl mb-4">🍽️</div>
-                <h2 class="text-xl font-semibold text-stone-500">Menú no disponible</h2>
-                <p class="text-stone-400 mt-2">El menú de hoy aún no ha sido publicado.</p>
+                <h2 class="text-xl font-semibold text-gray-400">Menú no disponible</h2>
+                <p class="text-gray-500 mt-2">El menú de hoy aún no ha sido publicado.</p>
             </div>
             @endforelse
 
             @if($menu->isNotEmpty())
-            <div class="bg-white rounded-xl shadow-sm p-6 mb-6">
-                <h3 class="font-bold text-lg text-stone-800 mb-4">Tus Datos</h3>
+            <div class="bg-[#2a2a2a] rounded-xl p-6 mb-6">
+                <h3 class="font-bold text-lg text-white mb-4">Tus Datos</h3>
                 <div class="space-y-4">
                     <div>
-                        <label for="nombre" class="block text-sm font-medium text-stone-700 mb-1">Nombre *</label>
+                        <label for="nombre" class="block text-sm font-medium text-gray-300 mb-1">Nombre *</label>
                         <input type="text" name="nombre" id="nombre" required
-                            class="w-full text-xl py-3 px-4 border border-stone-300 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                            class="w-full text-white py-3 px-4 bg-[#1a1a1a] border border-gray-700 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent placeholder-gray-500"
                             placeholder="Tu nombre">
                     </div>
                     <div>
-                        <label for="telefono" class="block text-sm font-medium text-stone-700 mb-1">Teléfono (opcional)</label>
+                        <label for="telefono" class="block text-sm font-medium text-gray-300 mb-1">Teléfono (opcional)</label>
                         <input type="text" name="telefono" id="telefono"
-                            class="w-full py-2 px-4 border border-stone-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                            class="w-full py-2 px-4 bg-[#1a1a1a] border border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent text-white placeholder-gray-500"
                             placeholder="Número de contacto">
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-stone-700 mb-2">Tipo de servicio</label>
-                        <div class="flex gap-3">
-                            <label class="flex-1 flex items-center justify-center gap-2 p-3 rounded-xl border-2 border-stone-300 cursor-pointer hover:border-emerald-400 has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-100 has-[:checked]:text-emerald-800 transition-colors">
-                                <input type="radio" name="tipo_servicio" value="reserva" checked class="sr-only" onchange="toggleMesaSelector()">
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Tipo de servicio</label>
+                        <div class="flex gap-3" id="serviceTypeGroup">
+                            <label class="service-label flex-1 flex items-center justify-center gap-2 p-3 rounded-xl border-2 border-gray-700 cursor-pointer hover:border-gray-500 transition-all" data-value="reserva">
+                                <input type="radio" name="tipo_servicio" value="reserva" checked class="sr-only" onchange="toggleMesaSelector(); updateServiceStyles()">
                                 <span class="text-lg">📅</span>
                                 <span class="font-bold text-sm">Reserva</span>
                             </label>
-                            <label class="flex-1 flex items-center justify-center gap-2 p-3 rounded-xl border-2 border-stone-300 cursor-pointer hover:border-emerald-400 has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-100 has-[:checked]:text-emerald-800  transition-colors">
-                                <input type="radio" name="tipo_servicio" value="para_llevar" class="sr-only" onchange="toggleMesaSelector()">
+                            <label class="service-label flex-1 flex items-center justify-center gap-2 p-3 rounded-xl border-2 border-gray-700 cursor-pointer hover:border-gray-500 transition-all" data-value="para_llevar">
+                                <input type="radio" name="tipo_servicio" value="para_llevar" class="sr-only" onchange="toggleMesaSelector(); updateServiceStyles()">
                                 <span class="text-lg">🛍️</span>
                                 <span class="font-bold text-sm">Para llevar</span>
                             </label>
-                            <label class="flex-1 flex items-center justify-center gap-2 p-3 rounded-xl border-2 border-stone-300 cursor-pointer hover:border-emerald-400 has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-100 has-[:checked]:text-emerald-800 transition-colors">
-                                <input type="radio" name="tipo_servicio" value="para_mesa" class="sr-only" onchange="toggleMesaSelector()">
+                            <label class="service-label flex-1 flex items-center justify-center gap-2 p-3 rounded-xl border-2 border-gray-700 cursor-pointer hover:border-gray-500 transition-all" data-value="para_mesa">
+                                <input type="radio" name="tipo_servicio" value="para_mesa" class="sr-only" onchange="toggleMesaSelector(); updateServiceStyles()">
                                 <span class="text-lg">🍽️</span>
                                 <span class="font-bold text-sm">Para mesa</span>
                             </label>
@@ -170,9 +186,9 @@
 
                     {{-- Mesa selector --}}
                     <div id="mesaSelector" class="hidden mt-4">
-                        <label class="block text-sm font-medium text-stone-700 mb-2">Seleccioná una mesa</label>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Seleccioná una mesa</label>
                         <select name="id_mesa"
-                            class="w-full py-3 px-4 border border-stone-300 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent text-base">
+                            class="w-full py-3 px-4 bg-[#1a1a1a] border border-gray-700 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent text-white">
                             <option value="">Elegir mesa...</option>
                             @foreach($mesasDisponibles as $mesa)
                             <option value="{{ $mesa->id_mesa }}">Mesa {{ $mesa->numero }} ({{ $mesa->capacidad }} pers.)</option>
@@ -182,13 +198,15 @@
                 </div>
             </div>
 
-            <div class="bg-white rounded-xl shadow-sm p-6 sticky bottom-4 border border-stone-200">
+            {{-- Footer --}}
+            <div class="bg-[#2a2a2a] rounded-xl p-6 sticky bottom-4 border border-gray-700">
                 <div class="flex justify-between items-center mb-4">
-                    <span class="text-lg font-semibold text-stone-700">Total</span>
-                    <span class="text-3xl font-bold text-primary-600" id="totalDisplay">Bs. 0.00</span>
+                    <span class="text-lg font-semibold text-gray-300">Total</span>
+                    <span class="text-3xl font-bold" style="color: {{ $negocio?->color_secundario ?? '#d97706' }}" id="totalDisplay">Bs. 0.00</span>
                 </div>
                 <button type="submit" id="submitBtn"
-                    class="w-full py-4 text-xl font-bold rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 active:scale-[0.98] transition-all duration-150 shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                    class="w-full py-4 text-xl font-bold rounded-xl text-white transition-all duration-150 shadow-lg disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.98]"
+                    style="background-color: {{ $negocio?->color_primario ?? '#059669' }}"
                     disabled>
                     ✅ Enviar Pedido
                 </button>
@@ -197,7 +215,8 @@
         </form>
         @endif
 
-        <footer class="text-center text-stone-400 text-sm mt-12 border-t pt-6">
+        {{-- Footer --}}
+        <footer class="text-center text-gray-500 text-sm mt-12 border-t border-gray-800 pt-6">
             @if ($negocio?->direccion)
                 <p>{{ $negocio->direccion }}</p>
             @endif
@@ -209,7 +228,7 @@
             @endif
             @if ($negocio?->whatsapp)
                 <p class="mt-2">
-                    <a href="https://wa.me/{{ $negocio->whatsapp }}" target="_blank" class="inline-flex items-center gap-1 text-green-600 hover:text-green-700 font-medium">
+                    <a href="https://wa.me/{{ $negocio->whatsapp }}" target="_blank" class="inline-flex items-center gap-1 text-green-400 hover:text-green-300 font-medium">
                         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
                         WhatsApp
                     </a>
@@ -228,7 +247,7 @@
             <div class="flex justify-center gap-4 mt-3 flex-wrap">
                 @foreach ($socials as $field => $social)
                     @if ($negocio?->$field)
-                        <a href="{{ $negocio->$field }}" target="_blank" class="inline-flex items-center gap-1.5 text-stone-500 hover:text-stone-700 text-sm font-medium transition-colors" title="{{ $social['label'] }}">
+                        <a href="{{ $negocio->$field }}" target="_blank" class="inline-flex items-center gap-1.5 text-gray-500 hover:text-gray-300 text-sm font-medium transition-colors" title="{{ $social['label'] }}">
                             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="{{ $social['icon'] }}"/></svg>
                             <span class="hidden sm:inline">{{ $social['label'] }}</span>
                         </a>
@@ -294,15 +313,15 @@
 
                 let html = '';
                 for (let i = 0; i < qty; i++) {
-                    html += '<div class="mb-3 p-3 bg-stone-50 rounded border border-stone-200">';
-                    html += '<p class="text-sm font-bold text-stone-700 mb-2 border-b pb-1 border-stone-200">Unidad ' + (i + 1) + '</p>';
-                    html += '<div class="space-y-1">';
+                    html += '<div class="p-2 bg-[#1a1a1a] rounded-lg border border-gray-700">';
+                    html += '<p class="text-xs font-bold text-gray-400 mb-1">U' + (i + 1) + '</p>';
+                    html += '<div class="space-y-0.5">';
                     const opts = subopciones[id] || [];
                     for (let j = 0; j < opts.length; j++) {
-                        html += '<label class="flex items-center gap-2 text-sm cursor-pointer hover:text-primary-600">';
-                        html += '<input type="radio" name="subopcion[' + id + '][' + i + ']" value="' + opts[j].id + '" data-precio="' + opts[j].precio + '" onchange="updateSubopcionTotal(' + id + ')" class="text-primary-600 focus:ring-primary-500"' + (j === 0 ? ' checked' : '') + '>';
-                        html += '<span>' + (opts[j].nombre || '') + '</span>';
-                        html += '<span class="text-primary-600 font-medium">+Bs. ' + Number(opts[j].precio).toFixed(2) + '</span>';
+                        html += '<label class="flex items-center gap-1.5 text-xs cursor-pointer hover:text-primary-400">';
+                        html += '<input type="radio" name="subopcion[' + id + '][' + i + ']" value="' + opts[j].id + '" data-precio="' + opts[j].precio + '" onchange="updateSubopcionTotal(' + id + ')" class="w-3 h-3 text-primary-600 focus:ring-primary-500 bg-gray-800 border-gray-600"' + (j === 0 ? ' checked' : '') + '>';
+                        html += '<span class="text-gray-300 truncate">' + (opts[j].nombre || '') + '</span>';
+                        html += '<span class="text-primary-400 font-medium ml-auto whitespace-nowrap">+Bs.' + Number(opts[j].precio).toFixed(0) + '</span>';
                         html += '</label>';
                     }
                     html += '</div></div>';
@@ -371,6 +390,27 @@
             const checked = document.querySelector('input[name="tipo_servicio"]:checked');
             sel.classList.toggle('hidden', !checked || checked.value !== 'para_mesa');
         }
+
+        function updateServiceStyles() {
+            const primaryColor = '{{ $negocio?->color_primario ?? "#059669" }}';
+            const labels = document.querySelectorAll('.service-label');
+            labels.forEach(label => {
+                const radio = label.querySelector('input[type="radio"]');
+                if (radio.checked) {
+                    label.style.borderColor = primaryColor;
+                    label.style.backgroundColor = primaryColor + '20';
+                    label.style.color = primaryColor;
+                    label.classList.add('shadow-lg');
+                } else {
+                    label.style.borderColor = '';
+                    label.style.backgroundColor = '';
+                    label.style.color = '';
+                    label.classList.remove('shadow-lg');
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', updateServiceStyles);
 
         function prepararFormulario() {
             document.querySelectorAll('input[name^="items"]').forEach(function(el) {

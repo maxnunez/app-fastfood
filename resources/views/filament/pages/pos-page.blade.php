@@ -9,7 +9,7 @@
                 <button type="button" wire:click="$set('tipoServicio', '{{ $val }}')"
                     class="px-4 py-2 rounded-full text-sm font-bold transition-colors
                         {{ $tipoServicio === $val
-                            ? 'bg-emerald-600 text-white shadow-sm'
+                            ? 'bg-primary-600 text-white shadow-sm'
                             : 'bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700' }}">
                     {{ $label }}
                 </button>
@@ -231,7 +231,7 @@
                     </div>
 
                     <button type="button" wire:click="submitOrder" wire:loading.attr="disabled"
-                        class="w-full py-4 rounded-xl bg-emerald-600 text-white text-lg font-black hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-150 shadow-lg active:scale-[0.98] flex items-center justify-center gap-2">
+                        class="w-full py-4 rounded-xl bg-primary-600 text-white text-lg font-black hover:bg-primary-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-150 shadow-lg active:scale-[0.98] flex items-center justify-center gap-2">
                         <span wire:loading.remove wire:target="submitOrder">
                             <svg class="w-5 h-5 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                             Generar Pedido
@@ -302,7 +302,7 @@
                         Cancelar
                     </button>
                     <button type="button" wire:click="confirmSubopcion"
-                        class="flex-1 py-3 rounded-xl bg-emerald-600 text-white text-base font-bold hover:bg-emerald-700 transition-colors shadow-lg">
+                        class="flex-1 py-3 rounded-xl bg-primary-600 text-white text-base font-bold hover:bg-primary-700 transition-colors shadow-lg">
                         ✅ Agregar ({{ $pendingQty }})
                     </button>
                 </div>

@@ -91,7 +91,10 @@ class MesaResource extends Resource
                     ->action(fn (Mesa $record) => $record->update(['estado' => 'disponible']))
                     ->color('success')
                     ->visible(fn (Mesa $record) => $record->estado !== 'disponible')
-                    ->requiresConfirmation(),
+                    ->requiresConfirmation()
+                    ->modalHeading('Liberar Mesa')
+                    ->modalDescription('¿Está seguro de liberar esta mesa? Quedará disponible para nuevos clientes.')
+                    ->modalSubmitActionLabel('Sí, liberar'),
                 \Filament\Tables\Actions\EditAction::make(),
                 \Filament\Tables\Actions\DeleteAction::make(),
             ])

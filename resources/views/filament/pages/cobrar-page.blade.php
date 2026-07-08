@@ -16,10 +16,10 @@
         </div>
 
         {{-- Order cards --}}
-        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 p-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 p-4">
             @forelse($pedidos as $pedido)
                 <div
-                    class="bg-white dark:bg-gray-800 rounded-xl shadow-md border border-yellow-200 dark:border-yellow-800 p-10 transition hover:shadow-lg ">
+                    class="bg-white dark:bg-gray-800 rounded-xl shadow-md border border-yellow-200 dark:border-yellow-800 p-6 transition hover:shadow-lg">
                     <div class="flex justify-between items-start mb-3">
                         <div>
                             <span
@@ -59,7 +59,9 @@
                             Bs. {{ number_format($pedido->total, 2) }}
                         </span>
                         <button type="button" wire:click="cobrar({{ $pedido->id_pedido }})"
-                            wire:confirm="¿Confirmar cobro del Pedido #{{ $pedido->id_pedido }} por Bs. {{ number_format($pedido->total, 2) }}?"
+                            wire:confirm="¿Está seguro de cobrar el Pedido #{{ $pedido->id_pedido }} por Bs. {{ number_format($pedido->total, 2) }}? El pedido pasará a estado pagado."
+                            wire:confirm.title="Confirmar Cobro"
+                            wire:confirm.confirm-action-label="Sí, cobrar"
                             class="px-6 py-2.5 text-base font-bold rounded-lg bg-success-600 text-white hover:bg-success-700 transition-colors shadow-sm">
                             Cobrar
                         </button>
