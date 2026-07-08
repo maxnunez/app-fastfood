@@ -1,0 +1,8 @@
+@import '/vendor/filament/filament/resources/css/theme.css';
+
+:root {
+    --hover-color: #047857;
+}
+.dark {
+    --hover-color: #065f46;
+}
